@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carrito de compras de Integra Shop con cálculo de subtotal, descuento, IGV y envío.">
+  <title>Carrito | Integra Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="d-flex flex-column min-vh-100" data-base="../" data-page="carrito">
+
+  <div id="componente-navbar"></div>
+
+  <main class="flex-grow-1">
+    <section class="page-heading py-5">
+      <div class="container">
+        <h1 class="fw-bold">Tu carrito</h1>
+        <p class="mb-0 text-secondary-emphasis">El total se recalcula solo cada vez que cambias una opción.</p>
+      </div>
+    </section>
+
+    <section class="container py-5">
+      <div class="row g-4">
+
+        <!-- Columna izquierda: detalle de las líneas -->
+        <div class="col-lg-7">
+          <div id="carritoVacio" class="alert alert-info d-none">
+            Tu carrito está vacío. <a href="productos.html" class="alert-link">Ver productos</a>.
+            <span id="productoSugerido" class="d-block mt-1 small"></span>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <caption>Detalle de los productos agregados.</caption>
+              <thead class="table-dark">
+                <tr>
+                  <th scope="col">Producto</th>
+                  <th scope="col" class="text-center">Cantidad</th>
+                  <th scope="col" class="text-end">Precio</th>
+                  <th scope="col" class="text-end">Importe</th>
+                  <th scope="col" class="text-end">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpoCarrito"></tbody>
+            </table>
+          </div>
+          <button type="button" class="btn btn-outline-danger btn-sm" id="btnVaciar">Vaciar carrito</button>
+        </div>
+
+        <!-- Columna derecha: resumen del pedido -->
+        <div class="col-lg-5">
+          <div class="card shadow-sm d-none" id="panelResumen">
+            <div class="card-body p-4">
+              <h2 class="h5 mb-3">Resumen del pedido</h2>
+
+              <div class="mb-3">
+                <label class="form-label" for="metodoEnvio">Método de entrega</label>
+                <select class="form-select" id="metodoEnvio">
+                  <option value="tienda">Recojo en tienda (gratis)</option>
+                  <option value="lima" selected>Reparto en Lima (S/ 10)</option>
+                  <option value="provincia">Envío a provincia (S/ 20)</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="cupon">Cupón de descuento</label>
+                <input type="text" class="form-control" id="cupon" placeholder="BIENVENIDA10">
+                <p class="form-text">Prueba con BIENVENIDA10, ESTUDIANTE o INTEGRA20.</p>
+              </div>
+
+              <div id="avisoCarrito" class="alert d-none py-2 small" role="status" aria-live="polite"></div>
+
+              <ul class="list-group list-group-flush mb-3">
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span>Subtotal</span><span id="resSubtotal">S/ 0.00</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span>Descuento</span><span id="resDescuento">- S/ 0.00</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span>IGV (18 %)</span><span id="resIgv">S/ 0.00</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span>Envío</span><span id="resEnvio">S/ 0.00</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span>Nivel de compra</span><span class="badge text-bg-info" id="resNivel">Inicial</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0 fs-5 fw-bold">
+                  <span>Total</span><span id="resTotal">S/ 0.00</span>
+                </li>
+                <li class="list-group-item px-0 small text-secondary-emphasis">
+                  <span id="resCuotas"></span>
+                </li>
+              </ul>
+
+              <button type="button" class="btn btn-primary w-100" id="btnConfirmar">Confirmar pedido</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="componente-footer"></div>
+
+  <div class="modal fade" id="modalConfirmar" tabindex="-1" aria-labelledby="modalConfirmarTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modalConfirmarTitulo">Pedido confirmado</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body"><p class="mb-0" id="modalResumenTexto"></p></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/datos.js"></script>
+  <script src="../js/componentes.js"></script>
+  <script src="../js/carrito.js"></script>
+</body>
+</html>

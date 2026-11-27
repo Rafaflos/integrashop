@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de productos de Integra Shop con filtros por categoría.">
+  <title>Productos | Integra Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="d-flex flex-column min-vh-100" data-base="../" data-page="productos">
+
+  <div id="componente-navbar"></div>
+
+  <main class="flex-grow-1">
+    <section class="page-heading py-5">
+      <div class="container">
+        <h1 class="fw-bold">Catálogo</h1>
+        <p class="mb-0 text-secondary-emphasis">Filtra por categoría y agrega productos a tu carrito.</p>
+      </div>
+    </section>
+
+    <section class="container py-5">
+      <!-- Filtros: cada botón lleva el valor en data-filtro -->
+      <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filtros por categoría">
+        <button type="button" class="btn btn-primary filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="btn btn-outline-primary filtro" data-filtro="audio" aria-pressed="false">Audio</button>
+        <button type="button" class="btn btn-outline-primary filtro" data-filtro="vestible" aria-pressed="false">Tecnología vestible</button>
+        <button type="button" class="btn btn-outline-primary filtro" data-filtro="accesorios" aria-pressed="false">Accesorios</button>
+      </div>
+
+      <p id="contadorProductos" class="small text-secondary-emphasis" aria-live="polite"></p>
+      <div id="avisoProducto" class="alert d-none" role="status" aria-live="polite"></div>
+
+      <!-- JavaScript construye aquí una tarjeta por cada producto del CATALOGO -->
+      <div class="row g-4" id="grillaProductos"></div>
+    </section>
+  </main>
+
+  <div id="componente-footer"></div>
+
+  <!-- Modal reutilizable: un solo modal para los seis productos -->
+  <div class="modal fade" id="modalProducto" tabindex="-1" aria-labelledby="modalProductoTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modalProductoTitulo"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="modalProductoDescripcion"></p>
+          <p class="small text-secondary-emphasis mb-0" id="modalProductoDatos"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/datos.js"></script>
+  <script src="../js/componentes.js"></script>
+  <script src="../js/productos.js"></script>
+</body>
+</html>

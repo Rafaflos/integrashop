@@ -1,0 +1,98 @@
+/* ====================================================
+   ESTILOS PERSONALIZADOS (se cargan DESPUÉS de Bootstrap)
+   Mantienen la identidad visual de la AA1: azul #2563eb.
+   ==================================================== */
+:root {
+  --azul-oscuro: #172033;
+  --azul: #2563eb;
+  --azul-fuerte: #1d4ed8;
+  --celeste: #38bdf8;
+  --fondo-suave: #f8fafc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #fff;
+  color: #172033;
+}
+
+/* --- Cabecera y barra de anuncios --- */
+.site-header { box-shadow: 0 4px 12px #17203322; }
+.site-header .navbar { background: var(--azul-oscuro); }
+.site-footer { background: var(--azul-oscuro); }
+
+.barra-anuncios {
+  overflow: hidden;
+  padding: 8px 0;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.pista-anuncios {
+  display: flex;
+  width: max-content;
+  animation: desplazar-anuncios 24s linear infinite;
+}
+.pista-anuncios:hover { animation-play-state: paused; }
+.anuncio { padding: 0 35px; font-weight: 600; letter-spacing: .5px; }
+
+@keyframes desplazar-anuncios {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* --- Portada --- */
+.hero {
+  background: linear-gradient(125deg, #122650, #2563eb);
+  color: #fff;
+}
+.hero .lead { color: #e0ebff; }
+.hero-visual {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  border: 1px solid #78a8dd66;
+  border-radius: 18px;
+  background: #081426;
+  box-shadow: 0 20px 60px #0814268a;
+  font-size: 5rem;
+}
+
+.page-heading { background: linear-gradient(120deg, #e9f3ff, #fafcff); }
+.section-soft { background: var(--fondo-suave); }
+
+/* --- Tarjetas de producto --- */
+.producto .card { transition: transform .25s ease, box-shadow .25s ease; }
+.producto .card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px #14274b24 !important; }
+.imagen-producto {
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+  background: #eff6ff;
+  font-size: 4rem;
+}
+.precio { font-size: 1.15rem; font-weight: 800; color: var(--azul-fuerte); }
+.agotado { filter: grayscale(.7); opacity: .75; }
+
+/* --- Tabla comparativa --- */
+.tabla-comparativa caption { caption-side: bottom; font-size: .85rem; }
+
+/* --- Accesibilidad: foco siempre visible --- */
+.btn:focus-visible,
+a:focus-visible,
+.form-control:focus-visible { outline: 3px solid #ffc857; outline-offset: 3px; }
+
+/* --- Modo oscuro: lo activa JavaScript con localStorage --- */
+body.modo-oscuro { background: #121e31; color: #ecf4ff; }
+body.modo-oscuro .page-heading { background: #1d2d49; }
+body.modo-oscuro .section-soft { background: #1b2d49; }
+body.modo-oscuro .card,
+body.modo-oscuro .modal-content { background: #20324f; color: #f1f7ff; border-color: #456084; }
+body.modo-oscuro .imagen-producto { background: #1b2d49; }
+body.modo-oscuro .text-secondary-emphasis { color: #c9d8ee !important; }
+body.modo-oscuro .table { --bs-table-color: #ecf4ff; --bs-table-bg: transparent; }
+body.modo-oscuro .form-control,
+body.modo-oscuro .form-select { background: #f8fbff; color: #182a46; }

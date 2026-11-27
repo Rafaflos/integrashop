@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Integra Shop: tienda en línea académica construida con HTML5, CSS3, Bootstrap 5 y JavaScript.">
+  <title>Inicio | Integra Shop</title>
+  <!-- Bootstrap 5: estilos desde CDN (requiere Internet). -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- CSS propio: se carga DESPUÉS para poder sobrescribir Bootstrap. -->
+  <link rel="stylesheet" href="./css/estilos.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body class="d-flex flex-column min-vh-100" data-base="./" data-page="inicio">
+
+  <!-- El navbar se descarga desde /componentes/ con fetch(). -->
+  <div id="componente-navbar"></div>
+
+  <main class="flex-grow-1" id="contenido">
+
+    <!-- 1. PORTADA: grid responsive de Bootstrap -->
+    <section class="hero py-5">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="badge text-bg-info mb-3">Tienda en línea</span>
+            <h1 class="display-4 fw-bold">Todo lo que necesitas</h1>
+            <p class="lead mt-3">Productos seleccionados para hacer tu día más sencillo, con envío gratuito en Lima desde S/ 50.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-info btn-lg" href="paginas/productos.html">Ver productos</a>
+              <a class="btn btn-outline-light btn-lg" href="paginas/contacto.html">Contáctanos</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-visual" aria-label="Ilustración de productos de la tienda">🛒</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CATEGORÍAS: tarjetas y columnas Bootstrap -->
+    <section class="container py-5">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Qué encontrarás</h2>
+        <p class="text-secondary-emphasis">Tres categorías, una sola experiencia de compra.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <span class="display-6">🎧</span>
+              <h3 class="h5 mt-3">Audio</h3>
+              <p class="mb-0">Audífonos y parlantes con autonomía real para el día completo.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <span class="display-6">⌚</span>
+              <h3 class="h5 mt-3">Tecnología vestible</h3>
+              <p class="mb-0">Relojes y bandas que acompañan tu actividad diaria.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <span class="display-6">🎒</span>
+              <h3 class="h5 mt-3">Accesorios</h3>
+              <p class="mb-0">Mochilas y cargadores pensados para el traslado diario.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TABLA DE DATOS: comparativa de los productos destacados -->
+    <section class="section-soft py-5">
+      <div class="container">
+        <h2 class="h3 fw-bold mb-3">Compara nuestros productos</h2>
+        <p class="text-secondary-emphasis">Revisa las características antes de decidir tu compra.</p>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle tabla-comparativa">
+            <caption>Tabla 1. Comparativa de los productos destacados de Integra Shop.</caption>
+            <thead class="table-dark">
+              <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Garantía</th>
+                <th scope="col">Tiempo de envío</th>
+                <th scope="col" class="text-end">Precio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Audífonos inalámbricos</th>
+                <td>Audio</td><td>12 meses</td><td>2 a 4 días</td>
+                <td class="text-end fw-semibold">S/ 89.90</td>
+              </tr>
+              <tr>
+                <th scope="row">Reloj inteligente</th>
+                <td>Tecnología vestible</td><td>12 meses</td><td>2 a 4 días</td>
+                <td class="text-end fw-semibold">S/ 149.90</td>
+              </tr>
+              <tr>
+                <th scope="row">Mochila urbana</th>
+                <td>Accesorios</td><td>6 meses</td><td>3 a 5 días</td>
+                <td class="text-end fw-semibold">S/ 79.90</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5" class="small text-secondary-emphasis">
+                  Envío gratuito en Lima desde S/ 50. Devoluciones sin costo durante los primeros 30 días.
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COMPONENTE BOOTSTRAP: carrusel -->
+    <section class="container py-5">
+      <h2 class="text-center h3 mb-4">Nuestra forma de trabajar</h2>
+      <div id="carruselValores" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner text-center p-4">
+          <div class="carousel-item active">
+            <p class="fs-4 fw-semibold">Seleccionamos cada producto antes de publicarlo.</p>
+            <p>01 / Curaduría</p>
+          </div>
+          <div class="carousel-item">
+            <p class="fs-4 fw-semibold">Mostramos el precio final, sin cargos ocultos.</p>
+            <p>02 / Transparencia</p>
+          </div>
+          <div class="carousel-item">
+            <p class="fs-4 fw-semibold">Acompañamos la compra hasta la entrega.</p>
+            <p>03 / Servicio</p>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carruselValores" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carruselValores" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="componente-footer"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/datos.js"></script>
+  <script src="./js/componentes.js"></script>
+</body>
+</html>
