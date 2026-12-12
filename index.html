@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Integra Shop: tienda en línea académica construida con HTML5, CSS3, Bootstrap 5 y JavaScript.">
   <title>Inicio | Integra Shop</title>
-  <!-- Bootstrap 5: estilos desde CDN (requiere Internet). -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M10 12h12l-1 11a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 12V9.5a3 3 0 0 1 6 0V12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5: estilos desde CDN -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- CSS propio: se carga DESPUÉS para poder sobrescribir Bootstrap. -->
   <link rel="stylesheet" href="./css/estilos.css">
   <link rel="stylesheet" href="./css/responsive.css">
 </head>
 <body class="d-flex flex-column min-vh-100" data-base="./" data-page="inicio">
+
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
 
   <!-- El navbar se descarga desde /componentes/ con fetch(). -->
   <div id="componente-navbar"></div>
@@ -32,8 +38,34 @@
             </div>
           </div>
           <div class="col-lg-5">
-            <div class="hero-visual" aria-label="Ilustración de productos de la tienda">🛒</div>
+            <div class="hero-visual">
+              <!-- Ilustración vectorial escrita a mano: no es una imagen externa -->
+              <svg viewBox="0 0 320 240" role="img" aria-label="Ilustración de una tienda en línea con productos y carrito">
+                <g fill="none" stroke="#9dc0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="26" y="40" width="150" height="104" rx="12" opacity=".35"/>
+                  <rect x="42" y="56" width="150" height="104" rx="12" opacity=".6"/>
+                  <rect x="58" y="72" width="150" height="104" rx="12"/>
+                  <path d="M58 104h150" opacity=".5"/>
+                  <circle cx="78" cy="88" r="5" opacity=".7"/>
+                  <path d="M78 124h62M78 140h98" opacity=".55"/>
+                  <path d="M214 92h12l10 58a8 8 0 0 0 8 7h40a8 8 0 0 0 8-6l8-34h-70"/>
+                  <circle cx="248" cy="186" r="8"/>
+                  <circle cx="284" cy="186" r="8"/>
+                </g>
+                <circle cx="288" cy="104" r="17" fill="#2563eb"/>
+                <text x="288" y="110" text-anchor="middle" font-family="Inter, sans-serif"
+                      font-size="16" font-weight="700" fill="#ffffff">3</text>
+              </svg>
+            </div>
           </div>
+        </div>
+
+        <!-- Tira de datos: refuerza la propuesta sin añadir lógica -->
+        <div class="tira-datos row row-cols-2 row-cols-md-4 g-4 mt-5 pt-4 text-center text-md-start">
+          <div class="col dato"><strong>6</strong><span>productos en catálogo</span></div>
+          <div class="col dato"><strong>S/ 50</strong><span>para envío gratis en Lima</span></div>
+          <div class="col dato"><strong>2 a 5</strong><span>días de entrega</span></div>
+          <div class="col dato"><strong>30</strong><span>días para devolver</span></div>
         </div>
       </div>
     </section>
@@ -48,7 +80,7 @@
         <div class="col-md-4">
           <article class="card h-100 shadow-sm">
             <div class="card-body p-4">
-              <span class="display-6">🎧</span>
+              <span class="ico-tile ico-audifonos" aria-hidden="true"></span>
               <h3 class="h5 mt-3">Audio</h3>
               <p class="mb-0">Audífonos y parlantes con autonomía real para el día completo.</p>
             </div>
@@ -57,7 +89,7 @@
         <div class="col-md-4">
           <article class="card h-100 shadow-sm">
             <div class="card-body p-4">
-              <span class="display-6">⌚</span>
+              <span class="ico-tile ico-reloj" aria-hidden="true"></span>
               <h3 class="h5 mt-3">Tecnología vestible</h3>
               <p class="mb-0">Relojes y bandas que acompañan tu actividad diaria.</p>
             </div>
@@ -66,7 +98,7 @@
         <div class="col-md-4">
           <article class="card h-100 shadow-sm">
             <div class="card-body p-4">
-              <span class="display-6">🎒</span>
+              <span class="ico-tile ico-mochila" aria-hidden="true"></span>
               <h3 class="h5 mt-3">Accesorios</h3>
               <p class="mb-0">Mochilas y cargadores pensados para el traslado diario.</p>
             </div>

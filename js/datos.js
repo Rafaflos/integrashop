@@ -17,23 +17,29 @@ const CLAVE_CARRITO = "integrashop_carrito_v1";  // string
 //   CATALOGO -> array de objetos
 const CATALOGO = [
   { id: 1, nombre: "Audífonos inalámbricos", precio: 89.90, categoria: "audio",
-    stock: 12, etiqueta: "Más vendido", icono: "🎧", garantia: 12,
+    stock: 12, etiqueta: "Más vendido", icono: "audifonos", garantia: 12,
     descripcion: "Cancelación de ruido y 30 horas de batería." },
   { id: 2, nombre: "Reloj inteligente", precio: 149.90, categoria: "vestible",
-    stock: 7, etiqueta: "Nuevo", icono: "⌚", garantia: 12,
+    stock: 7, etiqueta: "Nuevo", icono: "reloj", garantia: 12,
     descripcion: "Monitor de actividad, notificaciones y resistencia al agua." },
   { id: 3, nombre: "Mochila urbana", precio: 79.90, categoria: "accesorios",
-    stock: 20, etiqueta: "", icono: "🎒", garantia: 6,
+    stock: 20, etiqueta: "", icono: "mochila", garantia: 6,
     descripcion: "Compartimento acolchado para laptop de hasta 15 pulgadas." },
   { id: 4, nombre: "Parlante portátil", precio: 119.90, categoria: "audio",
-    stock: 0, etiqueta: "Agotado", icono: "🔊", garantia: 12,
+    stock: 0, etiqueta: "Agotado", icono: "parlante", garantia: 12,
     descripcion: "Sonido envolvente y 12 horas de reproducción continua." },
   { id: 5, nombre: "Banda deportiva", precio: 99.90, categoria: "vestible",
-    stock: 5, etiqueta: "Últimas unidades", icono: "⌚", garantia: 6,
+    stock: 5, etiqueta: "Últimas unidades", icono: "banda", garantia: 6,
     descripcion: "Registro de pasos, ritmo cardiaco y sueño." },
   { id: 6, nombre: "Cargador inalámbrico", precio: 59.90, categoria: "accesorios",
-    stock: 15, etiqueta: "", icono: "🔌", garantia: 6,
-    descripcion: "Carga rápida de 15 W compatible con cualquier teléfono." }
+    stock: 15, etiqueta: "", icono: "cargador", garantia: 6,
+    descripcion: "Carga rápida de 15 W compatible con cualquier teléfono." },
+  { id: 7, nombre: "Cable USB-C trenzado", precio: 24.90, categoria: "accesorios",
+    stock: 30, etiqueta: "", icono: "cable", garantia: 6,
+    descripcion: "Un metro y medio de cable reforzado, con carga de 60 W." },
+  { id: 8, nombre: "Soporte para laptop", precio: 69.90, categoria: "accesorios",
+    stock: 9, etiqueta: "Nuevo", icono: "soporte", garantia: 12,
+    descripcion: "Aluminio plegable, con seis alturas y salida de aire." }
 ];
 
 // PASO 1C. VARIABLE DE ESTADO (let: su valor SÍ cambia durante la sesión).
@@ -137,4 +143,98 @@ function quitarDelCarrito(id) {
 function vaciarCarrito() {
   carrito = [];
   guardarCarrito();
+}
+
+/* ================================================================
+   FAVORITOS
+   Arreglo de identificadores guardado en localStorage.
+   ================================================================ */
+const CLAVE_FAVORITOS = "integrashop_favoritos_v1";
+let favoritos = leerFavoritos();
+
+function leerFavoritos() {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || "[]");
+    return Array.isArray(guardado) ? guardado : [];
+  } catch (error) {
+    console.warn("No se pudieron leer los favoritos:", error);
+    return [];
+  }
+}
+
+// includes() devuelve true o false: un dato de tipo boolean.
+function esFavorito(id) {
+  return favoritos.includes(id);
+}
+
+function alternarFavorito(id) {
+  // IF / ELSE: si ya estaba, se quita; si no, se agrega.
+  if (esFavorito(id)) {
+    favoritos = favoritos.filter(f => f !== id);
+  } else {
+    favoritos.push(id);
+  }
+  localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify(favoritos));
+  actualizarContadorFavoritos();
+  console.log("Favoritos:", favoritos.length, "producto(s).");
+  return esFavorito(id);
+}
+
+function actualizarContadorFavoritos() {
+  document.querySelectorAll("[data-contador-favoritos]").forEach(elemento => {
+    elemento.textContent = favoritos.length;
+  });
+}
+
+/* ================================================================
+   CANTIDAD POR LÍNEA DEL CARRITO
+   ================================================================ */
+function cambiarCantidad(id, variacion) {
+  const linea = carrito.find(item => item.id === id);
+  if (!linea) return { ok: false, mensaje: "El producto no está en el carrito." };
+
+  const producto = buscarProducto(id);
+  const nueva = linea.cantidad + variacion;   // operador aritmético
+
+  // IF / ELSE IF / ELSE sobre el resultado de la operación
+  if (nueva <= 0) {
+    quitarDelCarrito(id);
+    return { ok: true, mensaje: `${linea.nombre} se quitó del carrito.` };
+  } else if (producto && nueva > producto.stock) {
+    return { ok: false, mensaje: `Solo quedan ${producto.stock} unidades de ${linea.nombre}.` };
+  } else {
+    linea.cantidad = nueva;
+    guardarCarrito();
+    return { ok: true, mensaje: "" };
+  }
+}
+
+/* ================================================================
+   HISTORIAL DE PEDIDOS
+   Se conservan los cinco últimos para no llenar el almacenamiento.
+   ================================================================ */
+const CLAVE_HISTORIAL = "integrashop_pedidos_v1";
+const MAX_HISTORIAL = 5;
+
+function leerHistorial() {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(CLAVE_HISTORIAL) || "[]");
+    return Array.isArray(guardado) ? guardado : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function registrarPedido(pedido) {
+  const historial = leerHistorial();
+  historial.unshift(pedido);                 // el más reciente va primero
+  localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(historial.slice(0, MAX_HISTORIAL)));
+}
+
+// Fecha legible en español: 11/12/2026, 20:50
+function fechaLegible() {
+  return new Date().toLocaleString("es-PE", {
+    day: "2-digit", month: "2-digit", year: "numeric",
+    hour: "2-digit", minute: "2-digit"
+  });
 }

@@ -1,7 +1,47 @@
-<!-- COMPONENTE COMPARTIDO: se reutiliza sin duplicar HTML. -->
-<footer class="site-footer text-white py-4 mt-auto">
-  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-    <p class="mb-0">© <span data-anio></span> Integra Shop</p>
-    <p class="mb-0 small text-white-50">Todos los derechos reservados.</p>
+<!-- COMPONENTE COMPARTIDO: se reutiliza en las cinco páginas sin duplicar HTML. -->
+<footer class="site-footer mt-auto">
+  <div class="container py-5">
+    <div class="row g-4">
+
+      <div class="col-lg-4">
+        <p class="marca mb-2">Integra<span style="color:#60a5fa">Shop</span></p>
+        <p class="mb-0" style="max-width:34ch">Tienda en línea académica construida con HTML5, CSS3, Bootstrap 5 y JavaScript, sin frameworks de aplicación.</p>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h3 class="mb-3">Tienda</h3>
+        <ul class="list-unstyled d-grid gap-2 mb-0">
+          <li><a href="{{BASE}}index.html">Inicio</a></li>
+          <li><a href="{{BASE}}paginas/productos.html">Productos</a></li>
+          <li><a href="{{BASE}}paginas/carrito.html">Carrito</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h3 class="mb-3">Nosotros</h3>
+        <ul class="list-unstyled d-grid gap-2 mb-0">
+          <li><a href="{{BASE}}paginas/nosotros.html">El proyecto</a></li>
+          <li><a href="{{BASE}}paginas/contacto.html">Contacto</a></li>
+          <li><a href="mailto:soporte@integrashop.com">soporte@integrashop.com</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h3 class="mb-3">Ficha técnica</h3>
+        <p class="mb-2">HTML5 · CSS3 · Bootstrap 5.3.3 · jQuery 3.7.1 · JavaScript</p>
+        <p class="mb-0">Equipo N.° 4 · Fundamentos de Desarrollo Front-End</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="pie-legal">
+    <div class="container py-3 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="mb-0">© <span data-anio></span> Integra Shop. Proyecto académico sin fines comerciales.</p>
+      <p class="mb-0">Los productos, precios y cupones son ficticios.</p>
+    </div>
   </div>
 </footer>
+
+<!-- Botón de volver arriba: lo muestra componentes.js al bajar 400 px -->
+<button type="button" id="volverArriba" aria-label="Volver arriba">&uarr;</button>

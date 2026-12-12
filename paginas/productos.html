@@ -5,15 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Catálogo de productos de Integra Shop con filtros por categoría.">
   <title>Productos | Integra Shop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M10 12h12l-1 11a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 12V9.5a3 3 0 0 1 6 0V12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5: estilos desde CDN -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/estilos.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body class="d-flex flex-column min-vh-100" data-base="../" data-page="productos">
 
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
   <div id="componente-navbar"></div>
 
-  <main class="flex-grow-1">
+  <main class="flex-grow-1" id="contenido">
     <section class="page-heading py-5">
       <div class="container">
         <h1 class="fw-bold">Catálogo</h1>
@@ -22,6 +29,34 @@
     </section>
 
     <section class="container py-5">
+      <!-- Barra de búsqueda y orden -->
+      <div class="row g-3 align-items-end mb-4">
+        <div class="col-md-6">
+          <label class="form-label" for="buscador">Buscar en el catálogo</label>
+          <div class="campo-buscador">
+            <input type="search" class="form-control" id="buscador"
+                   placeholder="Audífonos, mochila, cargador…" autocomplete="off">
+            <button type="button" class="btn-limpiar" id="limpiarBusqueda"
+                    aria-label="Limpiar la búsqueda" hidden>&times;</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="ordenar">Ordenar por</label>
+          <select class="form-select" id="ordenar">
+            <option value="relevancia">Relevancia</option>
+            <option value="precio-asc">Precio: de menor a mayor</option>
+            <option value="precio-desc">Precio: de mayor a menor</option>
+            <option value="nombre">Nombre (A–Z)</option>
+            <option value="stock">Disponibilidad</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button type="button" class="btn btn-outline-primary w-100" id="verFavoritos" aria-pressed="false">
+            &#9829; Favoritos <span class="badge text-bg-info" data-contador-favoritos>0</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Filtros: cada botón lleva el valor en data-filtro -->
       <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filtros por categoría">
         <button type="button" class="btn btn-primary filtro" data-filtro="todos" aria-pressed="true">Todos</button>
@@ -32,6 +67,12 @@
 
       <p id="contadorProductos" class="small text-secondary-emphasis" aria-live="polite"></p>
       <div id="avisoProducto" class="alert d-none" role="status" aria-live="polite"></div>
+
+      <!-- Estado vacío: se muestra cuando ningún producto coincide -->
+      <div id="sinResultados" class="estado-vacio d-none text-center">
+        <p class="fs-5 fw-semibold mb-1">No encontramos productos</p>
+        <p class="mb-0 text-secondary-emphasis">Prueba con otra palabra, cambia de categoría o desactiva el filtro de favoritos.</p>
+      </div>
 
       <!-- JavaScript construye aquí una tarjeta por cada producto del CATALOGO -->
       <div class="row g-4" id="grillaProductos"></div>
