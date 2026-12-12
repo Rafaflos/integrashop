@@ -3,6 +3,8 @@
 Tienda en línea académica del **Equipo N.° 4** · Curso Fundamentos de Desarrollo Front-End.
 **HTML5 + CSS3 + Bootstrap 5.3.3 + jQuery 3.7.1 + JavaScript**, 100 % frontend.
 
+Para publicarlo en GitHub Pages u otro servicio en la nube, consulta **DESPLIEGUE.md**.
+
 ## Cómo ejecutarlo
 
 1. Abre **exactamente la carpeta `IntegraShop_2_0`** en Visual Studio Code (Archivo → Abrir carpeta).
@@ -48,6 +50,26 @@ Cubre los dos temas de la sesión de autoaprendizaje S5.
 | DOM y eventos | `js/productos.js`, `js/carrito.js` | `.on('click')`, delegación de eventos |
 | Persistencia | `js/datos.js` | `localStorage` con la clave `integrashop_carrito_v1` |
 
+## Funciones del sitio
+
+| Función | Archivo | Técnica de JavaScript |
+|---|---|---|
+| Catálogo generado desde datos | `productos.js` | Bucle `for` sobre un arreglo de objetos |
+| Buscador en vivo | `productos.js` | Evento `input`, `toLowerCase()` e `includes()` |
+| Orden por precio, nombre o stock | `productos.js` | `switch` + `Array.sort()` con función comparadora |
+| Filtro por categoría | `productos.js` | `Array.filter()` |
+| Favoritos | `datos.js` | Arreglo de ids en `localStorage`, `includes()` y `filter()` |
+| Estado vacío | `productos.js` | `if` sobre `lista.length` |
+| Detalle en ventana modal | `productos.js` | Modal de Bootstrap reutilizado |
+| Cantidad por línea (+ / −) | `datos.js`, `carrito.js` | `if / else if / else` contra el stock |
+| Progreso hacia el envío gratis | `carrito.js` | Porcentaje y `Math.min()` |
+| Resumen del pedido | `carrito.js` | `switch`, operadores lógicos y módulo |
+| Historial de pedidos | `datos.js` | `localStorage`, `unshift()` y `slice()` |
+| Validación del formulario | `contacto.js` | `checkValidity()` y `switch` |
+| Contador de caracteres | `contacto.js` | Propiedad `length` y `if / else if / else` |
+| Modo oscuro | `componentes.js` | `classList.toggle()` y `localStorage` |
+| Volver arriba | `componentes.js` | Evento `scroll` con `requestAnimationFrame` |
+
 ## Reglas de negocio (supuestos académicos)
 
 - **IGV:** 18 % sobre la base imponible.
@@ -87,6 +109,14 @@ Las rutas se calculan con `data-base="./"` en Inicio y `data-base="../"` en `pag
 | Contacto vacío / correo inválido | Mensajes de validación, no envía |
 | Contacto válido | Resumen con el plazo según el asunto |
 | Ancho de 390 px | Navbar colapsa, columnas se apilan |
+| Buscar "mochila" | 1 resultado de 8 |
+| Buscar un texto inexistente | Aparece el estado vacío |
+| Ordenar por menor precio | El primero es el cable de S/ 24.90 |
+| Marcar un favorito | El contador del botón pasa a 1 |
+| Ver solo favoritos | Quedan únicamente los marcados |
+| Cable en el carrito (S/ 24.90) | "Te faltan S/ 25.10" y barra al 50 % |
+| Pulsar + dos veces | 3 unidades y aviso de envío gratis alcanzado |
+| Confirmar pedido | El pedido queda listado en "Tus pedidos anteriores" |
 | Carrito vacío | Sugiere el primer producto disponible (bucle `while`) |
 | Cuotas con total S/ 282.96 | 3 cuotas de S/ 94.32 (sin residuo) |
 | Cuotas con total S/ 302.96 | 3 cuotas de S/ 100.98 y última de S/ 101.00 (residuo con `%`) |

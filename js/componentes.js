@@ -33,6 +33,26 @@
 
     // El contador del carrito vive en el navbar, que acaba de insertarse.
     if (typeof actualizarContador === "function") actualizarContador();
+    if (typeof actualizarContadorFavoritos === "function") actualizarContadorFavoritos();
+
+    /* Botón de volver arriba: aparece al bajar 400 px.
+       El oyente de scroll se limita con una bandera para no ejecutar
+       la comprobación cientos de veces por segundo. */
+    const subir = document.querySelector("#volverArriba");
+    if (subir) {
+      let pendiente = false;
+      window.addEventListener("scroll", function () {
+        if (pendiente) return;
+        pendiente = true;
+        window.requestAnimationFrame(function () {
+          subir.classList.toggle("visible", window.scrollY > 400);
+          pendiente = false;
+        });
+      });
+      subir.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
 
     // localStorage: se guarda solo una preferencia visual, ningún dato personal.
     const botonTema = document.querySelector("#btnTema");

@@ -1,28 +1,46 @@
-/* Enfoque mobile-first: ajustes a partir de los breakpoints de Bootstrap */
+/* Ajustes por tamaño de pantalla, sobre los breakpoints de Bootstrap */
 
-/* Teléfonos */
+/* --- Teléfonos --- */
 @media (max-width: 575.98px) {
-  .hero { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-  .hero-visual { min-height: 170px; font-size: 3.5rem; }
-  .page-heading h1 { font-size: 2rem; }
-  .anuncio { padding: 0 20px; }
+  .hero { padding-block: var(--e-8); }
+  .hero-visual { min-height: 190px; padding: var(--e-4); }
+  .page-heading { padding-block: var(--e-8); }
+  .anuncio { padding: 0 var(--e-6); }
+  .card-body { padding: var(--e-4); }
+  .tira-datos .dato strong { font-size: 1.125rem; }
 }
 
-/* La tabla comparativa se desplaza en vez de perder columnas */
+/* --- La tabla se desplaza en vez de perder columnas --- */
 @media (max-width: 767.98px) {
-  .tabla-comparativa { min-width: 620px; }
+  .tabla-comparativa { min-width: 640px; }
 }
 
-/* Escritorio grande */
+/* --- Tabletas: el resumen deja de ser pegajoso --- */
+@media (max-width: 991.98px) {
+  #panelResumen { position: static; }
+  .site-header .navbar-collapse { padding-top: var(--e-3); }
+  .navbar-dark .navbar-nav .nav-link { padding-block: .5rem; border-bottom: 0; }
+  .navbar-dark .navbar-nav .nav-link.active { color: #fff; }
+}
+
+/* --- Escritorio amplio --- */
 @media (min-width: 992px) {
-  .hero h1 { max-width: 650px; }
+  .hero { padding-block: var(--e-16); }
 }
 
-/* Respeta la preferencia del sistema operativo */
+/* --- Respeta la preferencia del sistema operativo --- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
   }
+  .seccion-animada { opacity: 1; transform: none; }
+}
+
+/* --- Impresión --- */
+@media print {
+  .site-header, .site-footer, .barra-anuncios, #btnTema, .btn { display: none !important; }
+  body { background: #fff; color: #000; }
 }

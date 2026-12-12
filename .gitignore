@@ -1,0 +1,11 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Dependencias y temporales (este proyecto no usa Node, se deja por prevención)
+node_modules/
+*.log

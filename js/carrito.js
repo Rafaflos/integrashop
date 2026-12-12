@@ -180,13 +180,25 @@ $(function () {
       const importe = redondear(linea.precio * linea.cantidad);
       const $fila = $("<tr>");
       $fila.append($("<th>").attr("scope", "row").text(linea.nombre));
-      $fila.append($("<td>").addClass("text-center").text(linea.cantidad));
+      // Control de cantidad: dos botones y el número entre ellos
+      const $menos = $("<button>").addClass("btn btn-sm btn-outline-secondary btn-cantidad")
+        .attr({ type: "button", "aria-label": "Quitar una unidad de " + linea.nombre })
+        .data({ id: linea.id, delta: -1 }).text("\u2212");
+      const $mas = $("<button>").addClass("btn btn-sm btn-outline-secondary btn-cantidad")
+        .attr({ type: "button", "aria-label": "Agregar una unidad de " + linea.nombre })
+        .data({ id: linea.id, delta: 1 }).text("+");
+      $fila.append($("<td>").addClass("text-center").append(
+        $("<div>").addClass("control-cantidad")
+          .append($menos)
+          .append($("<span>").addClass("numero-cantidad").text(linea.cantidad))
+          .append($mas)
+      ));
       $fila.append($("<td>").addClass("text-end").text(formatearPrecio(linea.precio)));
       $fila.append($("<td>").addClass("text-end fw-semibold").text(formatearPrecio(importe)));
       $fila.append(
         $("<td>").addClass("text-end").append(
           $("<button>")
-            .addClass("btn btn-sm btn-outline-danger")
+            .addClass("btn btn-sm btn-outline-danger btn-quitar")
             .attr({ type: "button", "aria-label": `Quitar ${linea.nombre}` })
             .data("id", linea.id)
             .text("Quitar")
@@ -208,6 +220,18 @@ $(function () {
     $("#resIgv").text(formatearPrecio(r.igv));
     $("#resTotal").text(formatearPrecio(r.total));
     $("#resNivel").text(r.nivel);
+
+    // Progreso hacia el envío gratuito
+    const falta  = redondear(UMBRAL_ENVIO_GRATIS - r.subtotal);
+    const avance = Math.min(100, Math.round((r.subtotal / UMBRAL_ENVIO_GRATIS) * 100));
+    $("#barraEnvio").css("width", avance + "%").attr("aria-valuenow", avance);
+    if (falta > 0) {
+      $("#textoEnvio").text("Te faltan " + formatearPrecio(falta) + " para el envío gratis en Lima.");
+      $("#bloqueEnvioGratis").removeClass("logrado");
+    } else {
+      $("#textoEnvio").text("Ya alcanzaste el envío gratis en Lima.");
+      $("#bloqueEnvioGratis").addClass("logrado");
+    }
 
     // Pago en cuotas calculado con el operador módulo.
     const cuotas = calcularCuotas(r.total, 3);
@@ -237,30 +261,70 @@ $(function () {
           .text(texto);
   }
 
+  function pintarHistorial() {
+    const historial = leerHistorial();
+    const $lista = $("#listaHistorial");
+    $lista.empty();
+
+    if (historial.length === 0) {
+      $("#bloqueHistorial").addClass("d-none");
+      return;
+    }
+    $("#bloqueHistorial").removeClass("d-none");
+
+    for (const pedido of historial) {
+      $lista.append(
+        $("<li>").addClass("list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2 px-0")
+          .append($("<span>").append($("<strong>").text(pedido.codigo))
+                             .append($("<small>").addClass("d-block text-secondary-emphasis")
+                                                 .text(pedido.fecha + " \u00b7 " + pedido.unidades + " unidad(es)")))
+          .append($("<span>").addClass("fw-semibold").text(formatearPrecio(pedido.total)))
+      );
+    }
+  }
+
   function refrescar() {
     pintarLineas();
     pintarResumen();
     actualizarContador();
+    pintarHistorial();
   }
 
   // Delegación de eventos: el botón Quitar se crea después de cargar la página.
-  $tabla.on("click", "button", function () {
+  // Delegación: botón Quitar de cada fila
+  $tabla.on("click", ".btn-quitar", function () {
     quitarDelCarrito($(this).data("id"));
     refrescar();
   });
 
-  $("#metodoEnvio, #cupon").on("change input", pintarResumen);
+  // Delegación: botones + y menos de cada fila
+  $tabla.on("click", ".btn-cantidad", function () {
+    const resultado = cambiarCantidad($(this).data("id"), $(this).data("delta"));
+    if (!resultado.ok) mostrarAviso(resultado.mensaje, "warning");
+    refrescar();
+  });
 
-  $("#btnVaciar").on("click", function () {
+  /* -------------------------------------------------------------
+     PASO 7B. PROGRAMACIÓN ORIENTADA A EVENTOS con addEventListener.
+     Los controles que existen desde que carga la página se escuchan
+     con addEventListener nativo. Los elementos que JavaScript crea
+     después (el botón Quitar de cada fila) se escuchan por delegación,
+     porque todavía no existen cuando se registra el oyente.
+     ------------------------------------------------------------- */
+  document.querySelector("#metodoEnvio").addEventListener("change", pintarResumen);
+  document.querySelector("#cupon").addEventListener("input", pintarResumen);
+
+  document.querySelector("#btnVaciar").addEventListener("click", function () {
     vaciarCarrito();
     refrescar();
   });
 
-  $("#btnConfirmar").on("click", function () {
+  document.querySelector("#btnConfirmar").addEventListener("click", function () {
     // Operador lógico ! para impedir confirmar un carrito vacío.
     if (!carrito.length) return;
     const r = calcularResumen($("#metodoEnvio").val(), $("#cupon").val());
     const codigo = generarCodigoPedido();   // usa el bucle do...while
+    registrarPedido({ codigo: codigo, fecha: fechaLegible(), total: r.total, unidades: contarUnidades() });
     console.log("Pedido confirmado:", codigo, "| total:", r.total);
     $("#modalResumenTexto").text(
       `Pedido ${codigo} · Total a pagar: ${formatearPrecio(r.total)} · Nivel ${r.nivel}. Simulación académica: no se procesa ningún pago.`
